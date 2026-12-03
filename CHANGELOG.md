@@ -8,7 +8,7 @@ the current changes targeting version 1.3.0.
 
 ### Added
 
-- Nextcloud Desktop CLI 35.0.3 and an XFCE autostart entry for `nc-sync`.
+- Nextcloud Desktop CLI 35.0.5 and an XFCE autostart entry for `nc-sync`.
 - Background synchronization of `/home/jovyan/drive`, linked from
   `/workspace/drive`, with token refresh through JupyterHub, a fallback access
   token, and exclusion of `eodata` from synchronization.

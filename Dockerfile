@@ -96,10 +96,10 @@ RUN set -eux; \
 # ------------------------------------------------------------
 # Nextcloud Desktop CLI
 #
-# Preserve version 35.0.3.
+# Require version 35.0.5.
 # Fail if no matching version is available.
 # ------------------------------------------------------------
-ARG NEXTCLOUD_VERSION=35.0.3
+ARG NEXTCLOUD_VERSION=35.0.5
 RUN set -eux; \
     apt-get update -o Acquire::Retries=5; \
     add-apt-repository -y ppa:nextcloud-devs/client; \
