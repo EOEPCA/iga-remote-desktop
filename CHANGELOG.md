@@ -1,8 +1,30 @@
 # Changelog
 
 Notable changes to iga-remote-desktop are recorded here. Released versions and
-dates follow Git tags and their commit dates. The unreleased section includes
-the current changes targeting version 1.3.0.
+dates follow Git tags and their commit dates. The unreleased section lists
+changes not released yet.
+
+## [Unreleased]
+
+## [1.4.0] — 2026-12-17
+
+### Changed
+
+- **Breaking:** run `jovyan` as UID 1001 (GID 100 unchanged), the same user as
+  `pde-code-server`. The Jupyter base image creates `jovyan` as UID 1000; the
+  image now changes it at build time and re-owns `/home/jovyan`. Base
+  `/opt/conda` files keep their owner and stay writable through the `users`
+  group. `NB_UID` is set to 1001. Derived images such as
+  `iga-remote-desktop-qgis` inherit this user. Run the main and init containers
+  as UID 1001; workspaces written as UID 1000 must be chowned to 1001. Any
+  future change of this UID is a breaking change.
+- Check at build time that UID 1001 resolves to `jovyan` with GID 100 and owns
+  `/home/jovyan`.
+
+### Fixed
+
+- Update Nextcloud Desktop CLI from 35.0.5 to 35.0.6: the PPA no longer
+  publishes 35.0.5, so the image could not be built.
 
 ## [1.3.0] — 2026-12-03
 
@@ -88,7 +110,9 @@ the current changes targeting version 1.3.0.
 - Conda-based environment setup on the Python 3.7.6 Jupyter base image.
 - GitHub Actions image build and release workflows.
 
-[Unreleased]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/EOEPCA/iga-remote-desktop/compare/1.0.0...v1.1.2
 [1.0.0]: https://github.com/EOEPCA/iga-remote-desktop/releases/tag/1.0.0

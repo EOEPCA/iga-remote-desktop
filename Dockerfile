@@ -62,6 +62,26 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1
 
 # ------------------------------------------------------------
+# Runtime user: jovyan is UID 1001 / GID 100, as in pde-code-server.
+#
+# The Jupyter base image creates jovyan as UID 1000. usermod also
+# re-owns /home/jovyan; base /opt/conda files keep their owner and
+# stay writable through the users group (fix-permissions), as with
+# the docker-stacks runtime NB_UID change. Later NB_USER steps write
+# as UID 1001. Derived images (e.g. QGIS) inherit this user.
+# Changing this UID is a breaking change for existing workspaces.
+# ------------------------------------------------------------
+ENV NB_UID=1001
+
+RUN set -eu; \
+    usermod --uid "${NB_UID}" "${NB_USER}"; \
+    id "${NB_USER}"; \
+    test "$(id -u "${NB_USER}")" = "${NB_UID}"; \
+    test "$(id -g "${NB_USER}")" = "${NB_GID}"; \
+    test "$(stat -c %u "/home/${NB_USER}")" = "${NB_UID}"; \
+    test -z "$(getent passwd 1000)"
+
+# ------------------------------------------------------------
 # System packages and desktop environment
 # ------------------------------------------------------------
 RUN set -eux; \
@@ -96,10 +116,10 @@ RUN set -eux; \
 # ------------------------------------------------------------
 # Nextcloud Desktop CLI
 #
-# Require version 35.0.5.
+# Require version 35.0.6 (the PPA keeps only the latest build).
 # Fail if no matching version is available.
 # ------------------------------------------------------------
-ARG NEXTCLOUD_VERSION=35.0.5
+ARG NEXTCLOUD_VERSION=35.0.6
 RUN set -eux; \
     apt-get update -o Acquire::Retries=5; \
     add-apt-repository -y ppa:nextcloud-devs/client; \
