@@ -1,12 +1,12 @@
 # Changelog
 
 Notable changes to iga-remote-desktop are recorded here. Released versions and
-dates follow Git tags and their commit dates. The unreleased section includes
-the current changes targeting version 1.3.0.
+dates follow Git tags and their commit dates. The unreleased section lists
+changes not released yet.
 
 ## [Unreleased]
 
-Targets version 1.4.0 in `release.yaml`.
+## [1.4.0] — 2026-12-17
 
 ### Changed
 
@@ -110,7 +110,9 @@ Targets version 1.4.0 in `release.yaml`.
 - Conda-based environment setup on the Python 3.7.6 Jupyter base image.
 - GitHub Actions image build and release workflows.
 
-[Unreleased]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/EOEPCA/iga-remote-desktop/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/EOEPCA/iga-remote-desktop/compare/1.0.0...v1.1.2
 [1.0.0]: https://github.com/EOEPCA/iga-remote-desktop/releases/tag/1.0.0
